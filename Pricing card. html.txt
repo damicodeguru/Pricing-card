@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pricing Card</title>
+</head>
+<body>
+  <pricing-card
+    title="Basic Plan"
+    price="$9.99 / month"
+    features="1 GB Storage|Basic Support|All Core Features"
+    button-label="Start Trial">
+  </pricing-card>
+  <script>
+    class PricingCard extends HTMLElement {
+      connectedCallback() {
+        const title = this.getAttribute("title") || "";
+        const price = this.getAttribute("price") || "";
+        const buttonLabel = this.getAttribute("button-label") || "Start Trial";
+        const features = (this.getAttribute("features") || "")
+          .split("|")
+          .map((item) => item.trim())
+          .filter(Boolean);
+        const root = this.attachShadow({ mode: "open" });
+        root.innerHTML = `
+          <style>
+            :host {
+              display: block;
+              width: min(300px, 100%);
+              margin: 24px auto;
+              background-color: #fff;
+              box-shadow: 0 0 10px #ccc;
+              padding: 10px;
+              text-align: left;
+              box-sizing: border-box;
+              font-family: system-ui, sans-serif;
+            }
+            .title {
+              font-size: 22px;
+              font-weight: bold;
+              margin: 0 0 8px;
+            }
+            .price {
+              font-size: 18px;
+              color: green;
+              margin: 0 0 12px;
+            }
+            .features {
+              list-style: none;
+              padding-left: 0;
+              margin: 0;
+            }
+            .features li {
+              padding: 4px;
+              border-bottom: 1px solid #eee;
+            }
+            .btn {
+              display: block;
+              width: 100%;
+              box-sizing: border-box;
+              background: blue;
+              color: white;
+              padding: 10px 20px;
+              border: none;
+              margin-top: 10px;
+              cursor: pointer;
+              font: inherit;
+              font-size: 16px;
+            }
+            .btn:hover {
+              background: darkblue;
+            }
+          </style>
+          <h2 class="title"></h2>
+          <p class="price"></p>
+          <ul class="features"></ul>
+          <button class="btn" type="button"></button>
+        `;
+        root.querySelector(".title").textContent = title;
+        root.querySelector(".price").textContent = price;
+        root.querySelector(".btn").textContent = buttonLabel;
+        const list = root.querySelector(".features");
+        for (const feature of features) {
+          const li = document.createElement("li");
+          li.textContent = feature;
+          list.appendChild(li);
+        }
+      }
+    }
+    customElements.define("pricing-card", PricingCard);
+  </script>
+</body>
+</html>
